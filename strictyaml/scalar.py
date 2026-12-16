@@ -219,7 +219,7 @@ class Bool(ScalarValidator):
                 )
             )
         else:
-            if val.lower() in constants.TRUE_VALUES:
+            if unicode(val).lower() in constants.TRUE_VALUES:
                 return True
             else:
                 return False

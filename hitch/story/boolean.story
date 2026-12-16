@@ -87,6 +87,17 @@ Boolean (Bool):
             y: FALSE
             z: no
 
+    Build a document from int 1 and 0:
+      steps:
+      - Run:
+          code: |
+            from strictyaml import as_document, Map
+
+            document = as_document(
+                {"a": 1, "b": 0}, Map({"a": Bool(), "b": Bool()})
+            )
+            Ensure(document.data).equals({"a": True, "b": False})
+
     Cannot cast boolean to string:
       steps:
       - Run:
